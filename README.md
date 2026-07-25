@@ -1,5 +1,6 @@
 # MCS51.
 
+![MCS51](https://github.com/ZegarNotAvailable/MCS51-RCbus/blob/main/PICS/MCS-READY.jpg)
 Postanowiłem wrócić do dawnych czasów i napisać jakiś program w asemblerze 8051, ale do tej pory znałem tylko DSM-51. Znalazłem w Internecie wiele materiałów o AVT2250, który urzekł mnie jego prostotą. Podjąłem decyzję - warto go sklonować.
   
 ## O pierwowzorze.
