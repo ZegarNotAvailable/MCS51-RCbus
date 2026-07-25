@@ -1,28 +1,28 @@
 # MCS51.
 
-	Postanowiłem wrócić do dawnych czasów i napisać jakiś program w asemblerze 8051, ale do tej pory znałem tylko DSM-51. Znalazłem w Internecie wiele materiałów o AVT2250, który urzekł mnie jego prostotą. Podjąłem decyzję - warto go sklonować.
+Postanowiłem wrócić do dawnych czasów i napisać jakiś program w asemblerze 8051, ale do tej pory znałem tylko DSM-51. Znalazłem w Internecie wiele materiałów o AVT2250, który urzekł mnie jego prostotą. Podjąłem decyzję - warto go sklonować.
   
 ## O pierwowzorze.
 
-	"Komputerek" (tak pieszczotliwie pisze o nim autor - pan Sławomir Surowiński) umożliwia "wklepywanie" kodu za pomocą prostej klawiatury szesnastkowej, a to "tygrysy lubią najbardziej". Możliwe jest też ładowanie plików Intel.HEX przez UART, ale jeszcze tego nie sprawdzałem. Wysyłanie do komputera działa - terminal odbiera poprawne rekordy danych.
+"Komputerek" (tak pieszczotliwie pisze o nim autor - pan Sławomir Surowiński) umożliwia "wklepywanie" kodu za pomocą prostej klawiatury szesnastkowej, a to "tygrysy lubią najbardziej". Możliwe jest też ładowanie plików Intel.HEX przez UART, ale jeszcze tego nie sprawdzałem. Wysyłanie do komputera działa - terminal odbiera poprawne rekordy danych.
 
-	Oryginalny projekt powstał w 1997 roku i był opisany w [EDW](https://serwis.avt.pl/manuals/AVT2250.pdf) oraz sprzedawany przez AVT. 
+Oryginalny projekt powstał w 1997 roku i był opisany w [EDW](https://serwis.avt.pl/manuals/AVT2250.pdf) oraz sprzedawany przez AVT. 
 
 ## Założenia projektu.
  
-  Konstrukcja wyświetlacza była zbliżona do znanej z CA80, więc wykorzystałem moduł wyświetlacza z moich klonów CA80. Interfejs klawiatury i wyświetlacza również jest zbieżny ze znanym z dokumentacji CA80 MIK94 (układ zastępczy 8255). Zmodyfikowałem w/w moduł, uwzględniając wszystkie różnice, które zauważyłem w opisie. Nie było ich wiele (opisałem na schemacie), więc układ zadziałał bez żadnych poprawek. W czasie uruchamiania miałem chwilę zwątpienia, bo trafiłem na niesprawny 74HC02.
+Konstrukcja wyświetlacza była zbliżona do znanej z CA80, więc wykorzystałem moduł wyświetlacza z moich klonów CA80. Interfejs klawiatury i wyświetlacza również jest zbieżny ze znanym z dokumentacji CA80 MIK94 (układ zastępczy 8255). Zmodyfikowałem w/w moduł, uwzględniając wszystkie różnice, które zauważyłem w opisie. Nie było ich wiele (opisałem na schemacie), więc układ zadziałał bez żadnych poprawek. W czasie uruchamiania miałem chwilę zwątpienia, bo trafiłem na niesprawny 74HC02.
 
 ## Testy.
 
-	Testowałem kilka egzemplarzy mikrokontrolerów (D80C31BH, MAB8051, MHS P-80C31-12, TSC80C31, C8751H, C8744H) i oprócz tych z EPROMEM wszystkie pobierały z zasilacza podobny prąd. W układzie z EEPROM-em 28C64 i przy zgaszonym wyświetlaczu około 30 mA. Zamiana na EPROM 2764 spowodowała wzrost prądu do 70 mA. 8751 i 8744 są "paliwożerne" - całość powyżej 150 mA. Pozostałem przy ceramicznym 80C31, bo ładnie wygląda. Philips jest rekordzistą (27 mA), mimo braku litery "C" w nazwie.
+Testowałem kilka egzemplarzy mikrokontrolerów (D80C31BH, MAB8051, MHS P-80C31-12, TSC80C31, C8751H, C8744H) i oprócz tych z EPROMEM wszystkie pobierały z zasilacza podobny prąd. W układzie z EEPROM-em 28C64 i przy zgaszonym wyświetlaczu około 30 mA. Zamiana na EPROM 2764 spowodowała wzrost prądu do 70 mA. 8751 i 8744 są "paliwożerne" - całość powyżej 150 mA. Pozostałem przy ceramicznym 80C31, bo ładnie wygląda. Philips jest rekordzistą (27 mA), mimo braku litery "C" w nazwie.
 
 ## Oprogramowanie.
 
-	Do uruchomienia wykorzystałem monitor AVT2250 (znaleziony na Elektrodzie). Nie mam do niego żadnych praw, więc nie mogę go udostępnić. (Gdyby trafił tutaj autor - pan Sławomir Surowiński, to bardzo proszę o kontakt.)
+Do uruchomienia wykorzystałem monitor AVT2250 (znaleziony na Elektrodzie). Nie mam do niego żadnych praw, więc nie mogę go udostępnić. (Gdyby trafił tutaj autor - pan Sławomir Surowiński, to bardzo proszę o kontakt.)
 
 ## Opis klona.
 
-	System składa się z dwóch modułów RCbus (1. uC + ROM + RAM, 2. interfejs klawiatury i wyświetlacza) oraz panelu z klawiaturą i gniazdem wyświetlacza. Panel łączymy taśmą IDC26 z interfejsem. Potrzebna jest płyta bazowa RCbus (możliwe jest połączenie modułów bez niej) oraz wyświetlacz siedmiosegmentowy CA80. Przyzwyczajenie jest drugą naturą człowieka, więc pozostawiłem układ klawiszy z CA80. Brakuje klawisza [.], więc wpisywanie kodu jest nieco uciążliwe, ale można się przyzwyczaić. Niestety brakuje też funkcji debugowych - pracy krokowej i pułapek, o podglądaniu zawartości rejestrów nie wspominając. Sprawdzę, czy da się bez tego żyć.
+System składa się z dwóch modułów RCbus (1. uC + ROM + RAM, 2. interfejs klawiatury i wyświetlacza) oraz panelu z klawiaturą i gniazdem wyświetlacza. Panel łączymy taśmą IDC26 z interfejsem. Potrzebna jest płyta bazowa RCbus (możliwe jest połączenie modułów bez niej) oraz wyświetlacz siedmiosegmentowy CA80. Przyzwyczajenie jest drugą naturą człowieka, więc pozostawiłem układ klawiszy z CA80. Brakuje klawisza [.], więc wpisywanie kodu jest nieco uciążliwe, ale można się przyzwyczaić. Niestety brakuje też funkcji debugowych - pracy krokowej i pułapek, o podglądaniu zawartości rejestrów nie wspominając. Sprawdzę, czy da się bez tego żyć.
 
 ![MCS51](https://github.com/ZegarNotAvailable/MCS51-RCbus/blob/main/PICS/MCS51-RUN.jpg)
 
