@@ -15,6 +15,7 @@ Konstrukcja wyświetlacza była zbliżona do znanej z CA80, więc wykorzystałem
 
 ## Testy.
 
+![Mikrokontrolery](https://github.com/ZegarNotAvailable/MCS51-RCbus/blob/main/PICS/MCS51-8031.jpg)
 Testowałem kilka egzemplarzy mikrokontrolerów (D80C31BH, MAB8051, MHS P-80C31-12, TSC80C31, C8751H, C8744H) i oprócz tych z EPROMEM wszystkie pobierały z zasilacza podobny prąd. W układzie z EEPROM-em 28C64 i przy zgaszonym wyświetlaczu około 30 mA. Zamiana na EPROM 2764 spowodowała wzrost prądu do 70 mA. 8751 i 8744 są "paliwożerne" - całość powyżej 150 mA. Pozostałem przy ceramicznym 80C31, bo ładnie wygląda. Philips jest rekordzistą (27 mA), mimo braku litery "C" w nazwie.
 
 ## Oprogramowanie.
