@@ -27,3 +27,7 @@ System składa się z dwóch modułów RCbus (1. uC + ROM + RAM, 2. interfejs kl
 
 ![MCS51](https://github.com/ZegarNotAvailable/MCS51-RCbus/blob/main/PICS/MCS51-RUN.jpg)
 
+## Oferta zestawu płytek drukowanych.
+
+[Allegro](https://allegro.pl/oferta/pcb-komputera-mcs51-18755010541#msalamon)
+
