@@ -31,5 +31,6 @@ System składa się z dwóch modułów RCbus (1. uC + ROM + RAM, 2. interfejs kl
 ## Oferta zestawu płytek drukowanych.
 
 [Allegro](https://allegro.pl/oferta/pcb-komputera-mcs51-18755010541#msalamon)
+
 [Jak kupować.](https://klonca80.blogspot.com/2026/07/jak-kupowac.html#more)
 
