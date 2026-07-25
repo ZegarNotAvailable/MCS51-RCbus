@@ -24,5 +24,5 @@
 
 	System składa się z dwóch modułów RCbus (1. uC + ROM + RAM, 2. interfejs klawiatury i wyświetlacza) oraz panelu z klawiaturą i gniazdem wyświetlacza. Panel łączymy taśmą IDC26 z interfejsem. Potrzebna jest płyta bazowa RCbus (możliwe jest połączenie modułów bez niej) oraz wyświetlacz siedmiosegmentowy CA80. Przyzwyczajenie jest drugą naturą człowieka, więc pozostawiłem układ klawiszy z CA80. Brakuje klawisza [.], więc wpisywanie kodu jest nieco uciążliwe, ale można się przyzwyczaić. Niestety brakuje też funkcji debugowych - pracy krokowej i pułapek, o podglądaniu zawartości rejestrów nie wspominając. Sprawdzę, czy da się bez tego żyć.
 
-![MCS51]()
+![MCS51](https://github.com/ZegarNotAvailable/MCS51-RCbus/blob/main/PICS/MCS51-RUN.jpg)
 
