@@ -20,7 +20,7 @@ Testowałem kilka egzemplarzy mikrokontrolerów (D80C31BH, MAB8051, MHS P-80C31-
 
 ## Oprogramowanie.
 
-Do uruchomienia wykorzystałem monitor AVT2250 (znaleziony na Elektrodzie). Nie mam do niego żadnych praw, więc nie mogę go udostępnić. (Gdyby trafił tutaj autor - pan Sławomir Surowiński, to bardzo proszę o kontakt.)
+Do uruchomienia wykorzystałem monitor [AVT2250](https://www.elektroda.pl/rtvforum/topic71191.html) (znaleziony na Elektrodzie). Nie mam do niego żadnych praw, więc nie mogę go udostępnić. (Gdyby trafił tutaj autor - pan Sławomir Surowiński, to bardzo proszę o kontakt.)
 
 ## Opis klona.
 
