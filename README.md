@@ -36,6 +36,7 @@ W schemacie umieściłem EPROM 2764, który nie ma zdefiniowanego wyprowadzenia 
 ## Oferta zestawu płytek drukowanych.
 
 [Allegro](https://allegro.pl/oferta/pcb-komputera-mcs51-18755010541#msalamon)
+
 [Klon AVT2250](https://allegro.pl/oferta/pcb-panel-komputera-mcs51-do-samodzielnego-montazu-klon-avt2250-18843400170).
 
 [Jak kupować.](https://klonca80.blogspot.com/2026/07/jak-kupowac.html#more)
