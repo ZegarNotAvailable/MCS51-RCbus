@@ -1,0 +1,73 @@
+8000-                  4             .OR $8000       ; Adres w DUAL PORT RAM
+8000-                  5
+8000-                  6
+8000-                  7     ; DISPLAY CA80 ON DISPLAY MCS51
+8000-                  8     ; VIA DUAL PORT RAM
+FFF7-                  9     CYF0    .eq $FFF7
+FFED-                 10     SEK     .eq $FFED       ; <0, 59> sekundy
+FFF1-                 11     DNIM    .eq $FFF1       ; <1 ... > dni miesiaca
+8000-                 12
+024E-                 13     A2HEX           .EQ     024Eh   ;
+8000-                 14     ;programowy bufor wyswietlacz 8-pozycyjnego (DL1...DL8)
+8000-                 15
+0078-                 16     DL1             .eq     78h     ;komorka ze znakiem wyswietlanym na DL1
+0079-                 17     DL2             .eq     79h     ;j/w lecz na DL2
+007A-                 18     DL3             .eq     7Ah     ;j/w lecz na DL3
+007B-                 19     DL4             .eq     7Bh     ;j/w lecz na DL4
+007C-                 20     DL5             .eq     7Ch     ;j/w lecz na DL5
+007D-                 21     DL6             .eq     7Dh     ;j/w lecz na DL6
+007E-                 22     DL7             .eq     7Eh     ;j/w lecz na DL7
+007F-                 23     DL8             .eq     7Fh     ;j/w lecz na DL8
+8000-                 24     ;---------------------------------------------------------------------------
+8000-                 25     ;Komorka przechowujaca kod ostatnio wcisnietego klawisza - tzw.bufor
+8000-                 26     ;klawiatury, uwaga: po zwolnieniu klawisza nie jest automatycznie zerowana !
+8000-                 27
+0076-                 28     KLAWISZ         .eq     76h                     ; bufor kodu nacisnietego klawisza
+8000-                 29
+00F0-                 30     B               .EQ     0F0h            ; REJESTR B
+8000-                 31
+8000-                 32     CA_51:
+8000-E5 76            33 (1)         MOV     A,KLAWISZ                       ; CZYTAJ BUF. KLAW
+8002-B4 43 0D         34 (2)         CJNE    A,#43h,NCZAS    ; 'C' - CZAS
+8005-74 40            35 (1)         MOV     A,#40h
+8007-12 80 49         36 (2)         LCALL   SEPAR
+800A-90 FF ED         37 (2)         MOV     DPTR,#SEK                       ; adres sekund na DPTR
+800D-12 80 31         38 (2)         LCALL   TIME
+8010-80 EE            39 (2)         SJMP    CA_51
+8012-                 40     NCZAS:
+8012-B4 44 0D         41 (2)         CJNE    A,#44h,NDATA    ; 'D' -DATA
+8015-74 48            42 (1)         MOV     A,#48h
+8017-12 80 49         43 (2)         LCALL   SEPAR
+801A-90 FF F1         44 (2)         MOV     DPTR,#DNIM                      ; adres dni na DPTR
+801D-12 80 31         45 (2)         LCALL   TIME
+8020-80 DE            46 (2)         SJMP    CA_51
+8022-                 47     NDATA:
+8022-90 FF F7         48 (2)         MOV     DPTR,#CYF0                      ; adres cyfry na DPTR
+8025-78 7F            49 (1)         MOV     R0,#7Fh             ; DL8 CYFRY LICZONE OD LEWEJ (W CA80 OD PRAWEJ)
+8027-7F 08            50 (1)         MOV     R7,#8               ; 8 CYFR
+8029-                 51     REPEAT:
+8029-E0               52 (2)         MOVX    A,@DPTR
+802A-F6               53 (1)         MOV     @R0,A
+802B-A3               54 (2)         INC     DPTR
+802C-18               55 (1)         DEC     R0
+802D-DF FA            56 (2)         DJNZ R7,REPEAT
+802F-80 CF            57 (2)         SJMP    CA_51
+8031-                 58
+8031-                 59     TIME:
+8031-75 F0 07         60 (2)         MOV     B,#7
+8034-E0               61 (2)         MOVX    A,@DPTR
+8035-12 02 4E         62 (2)         LCALL   A2HEX
+8038-A3               63 (2)         INC             DPTR
+8039-75 F0 04         64 (2)         MOV     B,#4
+803C-E0               65 (2)         MOVX    A,@DPTR
+803D-12 02 4E         66 (2)         LCALL   A2HEX
+8040-A3               67 (2)         INC             DPTR
+8041-75 F0 01         68 (2)         MOV     B,#1
+8044-E0               69 (2)         MOVX    A,@DPTR
+8045-12 02 4E         70 (2)         LCALL   A2HEX
+8048-22               71 (2)         RET
+8049-                 72
+8049-                 73     SEPAR:
+8049-F5 7A            74 (1)         MOV     DL3,A
+804B-F5 7D            75 (1)         MOV     DL6,A
+804D-22               76 (2)         RET
