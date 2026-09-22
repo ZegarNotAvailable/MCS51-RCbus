@@ -31,6 +31,10 @@ System składa się z dwóch modułów RCbus (1. uC + ROM + RAM, 2. interfejs kl
 
 W schemacie umieściłem EPROM 2764, który nie ma zdefiniowanego wyprowadzenia 26 (pozostawione NC). W konsekwencji na płytce brak połączenia tej nóżki, co może spowodować nieprawidłową pracę z większymi pamięciami (np. 27128). Należy wykonać dodatkowe połączenie do +5V (wykorzystanie górnej połowy adresów) lub GND (wykorzystanie dolnych 8 kilobajtów).
 
+## Uwaga na RESET!
+
+Sygnał RESET w procesorach Intel jest aktywny w stanie HIGH. Płyta bazowa jest zaprojektowana z myślą o procesorach Zilog (RESET aktywny LOW), więc nie należy używać przycisku na płycie bazowej. Najlepiej go nie montować. Właściwy RESET znajduje się na module z procesorem.
+
 ![MCS51](https://github.com/ZegarNotAvailable/MCS51-RCbus/blob/main/PICS/MCS51-RUN.jpg)
 ![PanelMCS51](https://github.com/ZegarNotAvailable/MCS51-RCbus/blob/main/PICS/Panel-MCS51-kas.jpg)
 
